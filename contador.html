@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta-name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador DOM</title>
+
+    <!-- Tipografía suave y moderna -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f6d8ff, #c8e8ff);
+            text-align: center;
+            padding: 40px;
+            color: #333;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        /* Animación general */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .titulo {
+            background: #fde2ff;
+            color: #444;
+            padding: 15px;
+            border-radius: 10px;
+            width: 60%;
+            margin: auto;
+            box-shadow: 0 0 10px #00000022;
+            animation: fadeIn 2s ease;
+        }
+
+        .contenedor {
+            margin-top: 40px;
+            padding: 30px;
+            background: #ffffffcc;
+            border-radius: 15px;
+            width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 0 15px #00000022;
+            animation: fadeIn 2.5s ease;
+        }
+
+        .contador {
+            font-size: 60px;
+            font-weight: bold;
+            color: #555;
+            transition: transform 0.2s;
+        }
+
+        /* Animación suave cuando cambia */
+        .contador.animar {
+            transform: scale(1.2);
+        }
+
+        .botones button {
+            font-size: 20px;
+            margin: 10px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #e8f0ff;
+            color: #333;
+            box-shadow: 0 0 8px #00000022;
+            transition: 0.3s ease;
+        }
+
+        .botones button:hover {
+            background: #d4e8ff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px #00000033;
+        }
+
+        .nombre {
+            margin-top: 50px;
+            font-size: 20px;
+            background: #fff3c4;
+            color: #444;
+            padding: 10px;
+            width: 320px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #00000022;
+            animation: fadeIn 3s ease;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h1 class="titulo">CONTADOR INTERACTIVO</h1>
+
+    <div class="contenedor">
+        <p id="valorContador" class="contador">0</p>
+
+        <div class="botones">
+            <button onclick="decrementar()">-2</button>
+            <button onclick="resetear()">Reset</button>
+            <button onclick="incrementar()">+2</button>
+        </div>
+    </div>
+
+    <footer class="nombre">
+        Creado por: <b>Gutierrez Sejas Cristian Alejandro</b>
+    </footer>
+
+    <script>
+        let contador = 0;
+
+        function animarContador() {
+            const contadorElemento = document.getElementById("valorContador");
+            contadorElemento.classList.add("animar");
+            setTimeout(() => contadorElemento.classList.remove("animar"), 200);
+        }
+
+        function incrementar() {
+            contador += 2;
+            actualizar();
+        }
+
+        function decrementar() {
+            contador -= 2;
+            actualizar();
+        }
+
+        function resetear() {
+            contador = 0;
+            actualizar();
+        }
+
+        function actualizar() {
+            document.getElementById("valorContador").innerText = contador;
+            animarContador();
+        }
+    </script>
+
+</body>
+</html>
+
